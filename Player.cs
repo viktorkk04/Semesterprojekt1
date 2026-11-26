@@ -23,7 +23,7 @@ public class Player {
     public void DisplayScore()
     {
         Console.WriteLine(
-            $"{_name,-20}" +
+            $"{_name,-10}" +
             $"{_score.power,10}" +
             $"{_score.corruption,15}" +
             $"{_score.popularity,15}"

@@ -14,5 +14,13 @@
       "popularity": 20,
       "power": 5
     }
+  },
+  {
+    "_name": "Jeppe",
+    "_score": {
+      "corruption": 0,
+      "popularity": 30,
+      "power": 0
+    }
   }
 ]

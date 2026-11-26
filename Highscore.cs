@@ -59,26 +59,25 @@ static class Highscore {
         CreateHighscoreList();
 
         Console.WriteLine("""
-         _   _ ___ ____ _   _ ____   ____ ___  ____  _____
-        | | | |_ _/ ___| | | / ___| / ___/ _ \|  _ \| ____|
-        | |_| || | |  _| |_| \___ \| |  | | | | |_) |  _|
-        |  _  || | |_| |  _  |___) | |__| |_| |  _ <| |___
-        |_| |_|___\____|_| |_|____/ \____\___/|_| \_\_____|
+         ____   ____ ___  ____  _____ ____
+        / ___| / ___/ _ \|  _ \| ____/ ___|
+        \___ \| |  | | | | |_) |  _| \___ \
+         ___) | |__| |_| |  _ <| |___ ___) |
+        |____/ \____\___/|_| \_\_____|____/
         
         """);
 
         Console.WriteLine(
-                $"{"Name",-20}" +
+                $"{"Name",-10}" +
                 $"{"Power",10}" +
                 $"{"Corruption",15}" +
                 $"{"Popularity",15}"
             );
-        Console.WriteLine(new string('-', 60));
+        Console.WriteLine(new string('-', 50));
 
         foreach (Player player in players) {
             player.DisplayScore();
         }
-
     }
 
     
