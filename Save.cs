@@ -5,6 +5,8 @@ public class Save {
     public List<string> acceptedDilemmas {get ; set;}
     public DateTime date { get; set; }
 
+    public Save() {}
+
     public Save (string saveName, Player player, int daysLeft, List<string> acceptedDilemmas, DateTime date) {
         this.saveName = saveName;
         this.player = player;

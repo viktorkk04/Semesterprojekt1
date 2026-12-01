@@ -14,16 +14,10 @@ class Game
     string name = "";
     int daysLeft = 5;
     List<string> acceptedDilemmas = new List<string>();
-    List<Save> saveList = new List<Save>();
+    SaveManager.CreateSaveList();
 
     bool gameCreation = false;
     bool choosingSave = false;
-    Save? currentSave = null;
-
-    string jsonSave = File.Exists("jsonfiles/save.json")
-        ? File.ReadAllText("jsonfiles/save.json")
-        : "[]";
-    saveList = JsonSerializer.Deserialize<List<Save>>(jsonSave);
 
     Console.WriteLine("Start a new game or use a save?");
     Console.WriteLine("1: Start new game");
@@ -41,12 +35,12 @@ class Game
             gameCreation = true;
             Console.Clear();
             
-            foreach(Save save in saveList){
+            foreach(Save save in SaveManager.SaveList){
                 Console.WriteLine(save);
             }
             
             while (!choosingSave) {
-                if (saveList.Count == 0) {
+                if (SaveManager.SaveList.Count == 0) {
                     Console.WriteLine("You have no saves.");
                     Console.WriteLine("Press a key to start new Game");
                     Console.ReadKey(intercept:true);
@@ -54,17 +48,20 @@ class Game
                 } else {
                     Console.Write("\nTo select a save. Write the save name: ");
                     string saveInput = Console.ReadLine();
+                    bool saveFound = false;
                     
-                    foreach(Save save in saveList) {
+                    foreach(Save save in SaveManager.SaveList) {
                         if (saveInput == save.saveName) {
                             player = save.player;
                             daysLeft = save.daysLeft;
                             choosingSave = true;
-                            currentSave = save;
+                            SaveManager.CurrentSave = save;
                             acceptedDilemmas = save.acceptedDilemmas;
-                        } else {
-                            Console.WriteLine("That save name does not exist...");
-                        }
+                            saveFound = true;
+                        } 
+                    }
+                    if (!saveFound) {
+                        Console.WriteLine("That save name does not exist...");
                     }
                 }
             }
@@ -112,27 +109,18 @@ class Game
                 char input = Console.ReadKey(intercept: true).KeyChar;
                 if (input == 'y') {
                     if (choosingSave) {
-                        currentSave.player = player;
-                        currentSave.daysLeft = context.GetDaysLeft();
-                        currentSave.acceptedDilemmas = acceptedDilemmas;
-                        currentSave.date = DateTime.Now;
-                        Console.WriteLine($"You have saved {currentSave}");
-
-                        string jsonString = JsonSerializer.Serialize(saveList);
-                        File.WriteAllText("jsonfiles/save.json", jsonString);
+                        SaveManager.AddSave(player, context.GetDaysLeft(), acceptedDilemmas);
+                        
+                        Console.WriteLine($"You have saved {SaveManager.CurrentSave}");
                         
                         saved = true;
                     } else {
                         Console.WriteLine("Give your save a name:");
                         Console.Write(">");
                         
-                        string SaveName = Console.ReadLine();
-                        DateTime date = DateTime.Now;
-                        Save save = new Save(SaveName, player, context.GetDaysLeft(), acceptedDilemmas, date);
-                        saveList.Add(save);
-                        
-                        string jsonString = JsonSerializer.Serialize(saveList);
-                        File.WriteAllText("jsonfiles/save.json", jsonString);
+                        string saveName = Console.ReadLine();
+
+                        SaveManager.AddSave(saveName, player, context.GetDaysLeft(), acceptedDilemmas);
                         
                         Console.WriteLine("You have saved");
                         context.MakeDone();
@@ -198,9 +186,7 @@ class Game
                     acceptedDilemmas.Add(context.GetCurrent().GetName());
                     
                     if (!context.NewDay(world, player, newAccepted, newScore)) {
-                        saveList.Remove(currentSave);
-                        string jsonString = JsonSerializer.Serialize(saveList);
-                        File.WriteAllText("jsonfiles/save.json", jsonString);
+                        SaveManager.RemoveSave(SaveManager.CurrentSave);
                     }
                     dealDone = true;
                 } else if (input == 'n') {
