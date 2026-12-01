@@ -4,7 +4,7 @@ using System.Text.Json;
 class World
 {
   Space square;
-  Dictionary<string, AsciiArt> allArt;
+  Dictionary<string, Ascii> allArt;
   public Player player { get; set; }
   
   public World(Player player, List<String> acceptedDilemmas)
@@ -15,8 +15,7 @@ class World
     Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
 
     string jsonAllArt = File.ReadAllText("jsonfiles/Ascii.json");
-    allArt = JsonSerializer.Deserialize<Dictionary<string, AsciiArt>>(jsonAllArt);
-    
+    allArt = JsonSerializer.Deserialize<Dictionary<string, Ascii>>(jsonAllArt);
     foreach(String acceptedDilemma in acceptedDilemmas) {
         allDilemma[acceptedDilemma].AcceptDilemma();
     }
