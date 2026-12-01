@@ -21,7 +21,9 @@ class Game
     Save? currentSave = null;
     
     try {
-        string jsonSave = File.ReadAllText("jsonfiles/save.json");
+        string jsonSave = File.Exists("jsonfiles/save.json")
+            ? File.ReadAllText("jsonfiles/save.json")
+            : "";
         saveList = JsonSerializer.Deserialize<List<Save>>(jsonSave);
 
         Console.WriteLine("Start a new game or use a save?");
