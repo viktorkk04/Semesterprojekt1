@@ -13,64 +13,130 @@ class Game
     Player player = new Player("", score);
     string name = "";
     int daysLeft = 5;
-    
-    string jsonSave = File.ReadAllText("jsonfiles/save.json");
-    Save saveTest = JsonSerializer.Deserialize<Save>(jsonSave);
-    
-    Console.WriteLine("Start a new game or use a save?");
-    Console.WriteLine("1: Start new game");
-    Console.WriteLine("2: Use a save");
-    
+    List<string> acceptedDilemmas = new List<string>();
+    List<Save> saveList = new List<Save>();
+
     bool gameCreation = false;
-    while(!gameCreation) {
-        char input = Console.ReadKey(intercept: true).KeyChar;
-        if (input == '1') {
-            gameCreation = true;
+    bool choosingSave = false;
+    Save? currentSave = null;
+    
+    try {
+        string jsonSave = File.ReadAllText("jsonfiles/save.json");
+        saveList = JsonSerializer.Deserialize<List<Save>>(jsonSave);
 
-            // Welcome message
-            Console.Clear();
-            Console.WriteLine("Welcome to Svendborg!"); 
-            Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
-            Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
-            Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
-            Console.WriteLine("You need 60% popularity to get elected for office. Be careful that you do not reach 100% corruption.");
-            Console.WriteLine();
-            
-            // Player Creation and world creation
-            Console.WriteLine("What is your name?");
-            Console.Write("\n> ");
-            bool nameCreation = false;
-
-            while (!nameCreation) {
-                string inputName = Console.ReadLine();
-                if (inputName == "") {
-                    Console.Write("> ");
-                    continue;
-                } else {
-                    nameCreation = true;
-                    name = inputName;
+        Console.WriteLine("Start a new game or use a save?");
+        Console.WriteLine("1: Start new game");
+        Console.WriteLine("2: Use a save");
+        
+        while(!gameCreation) {
+            char input = Console.ReadKey(intercept: true).KeyChar;
+            if (input == '1') {
+                gameCreation = true;
+    
+                // Welcome message
+                Console.Clear();
+                Console.WriteLine("Welcome to Svendborg!"); 
+                Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
+                Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
+                Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
+                Console.WriteLine("You need 60% popularity to get elected for office. Be careful that you do not reach 100% corruption.");
+                Console.WriteLine();
+                
+                // Player Creation and world creation
+                Console.WriteLine("What is your name?");
+                Console.Write("\n> ");
+                bool nameCreation = false;
+    
+                while (!nameCreation) {
+                    string inputName = Console.ReadLine();
+                    if (inputName == "") {
+                        Console.Write("> ");
+                        continue;
+                    } else {
+                        nameCreation = true;
+                        name = inputName;
+                    }
                 }
+    
+                player = new Player(name, score);
+            } else if (input == '2') {
+                gameCreation = true;
+                Console.Clear();
+                
+                foreach(Save save in saveList){
+                    Console.WriteLine(save);
+                }
+                
+                while (!choosingSave) {
+                    Console.Write("\nTo select a save. Write its name: ");
+                    string saveInput = Console.ReadLine();
+    
+                    if (saveList.Count < 1) {
+                        Console.WriteLine("You have no saves.");
+                        Console.WriteLine("Press a key to start new Game");
+                        Console.ReadKey(intercept:true);
+                        break;
+                    } else {
+                        foreach(Save save in saveList) {
+                            if (saveInput == save.saveName) {
+                                player = save.player;
+                                daysLeft = save.daysLeft;
+                                choosingSave = true;
+                                currentSave = save;
+                                acceptedDilemmas = save.acceptedDilemmas;
+                            } else {
+                                Console.WriteLine("That save name does not exist...");
+                            }
+                        }
+                    }
+                }
+            } else {
+                continue;
             }
-
-            player = new Player(name, score);
-        } else if (input == '2') {
-            gameCreation = true;
-            Console.WriteLine(saveTest);
-            Console.ReadLine();
-            player = saveTest.player;
-            daysLeft = saveTest.daysLeft;
-            //bool saveChooser = false;
-        } else {
-            continue;
         }
+
+    } catch (JsonException) {
+        // Welcome message
+        Console.Clear();
+        Console.WriteLine("Welcome to Svendborg!"); 
+        Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
+        Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
+        Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
+        Console.WriteLine("You need 60% popularity to get elected for office. Be careful that you do not reach 100% corruption.");
+        Console.WriteLine();
+        
+        // Player Creation and world creation
+        Console.WriteLine("What is your name?");
+        Console.Write("\n> ");
+        bool nameCreation = false;
+
+        while (!nameCreation) {
+            string inputName = Console.ReadLine();
+            if (inputName == "") {
+                Console.Write("> ");
+                continue;
+            } else {
+                nameCreation = true;
+                name = inputName;
+            }
+        }
+
+        player = new Player(name, score);
     }
 
-    world = new World(player);
+    
+    
+    world = new World(player, acceptedDilemmas);
     context = new Context(world.GetEntry(), daysLeft);
-    List<string> acceptedDilemmas = new List<string>();
-
+    
     Console.Clear();
+    
+    if (choosingSave) {
+        Console.WriteLine("A save was chosen");
+    }
+    
     Console.WriteLine($"Hello {player.GetName()}. These are your stats: {player.GetScore()}");
+    Console.WriteLine($"You have {daysLeft} days until the election");
     Console.WriteLine("Write help to display a help message");
     Console.Write("\nPress a button to start you campaign >");
     Console.ReadKey();
@@ -98,12 +164,34 @@ class Game
             while (!saved) {
                 char input = Console.ReadKey(intercept: true).KeyChar;
                 if (input == 'y') {
-                    Save save = new Save("Save1", player, context.GetDaysLeft(), acceptedDilemmas);
-                    string jsonString = JsonSerializer.Serialize(save);
-                    File.WriteAllText("jsonfiles/save.json", jsonString);
-                    Console.WriteLine("You have saved");
-                    context.MakeDone();
-                    saved = true;
+                    if (choosingSave) {
+                        currentSave.player = player;
+                        currentSave.daysLeft = context.GetDaysLeft();
+                        currentSave.acceptedDilemmas = acceptedDilemmas;
+                        currentSave.date = DateTime.Now;
+                        Console.WriteLine($"You have saved {currentSave}");
+
+                        string jsonString = JsonSerializer.Serialize(saveList);
+                        File.WriteAllText("jsonfiles/save.json", jsonString);
+                        
+                        saved = true;
+                    } else {
+                        Console.WriteLine("Give your save a name:");
+                        Console.Write(">");
+                        
+                        string SaveName = Console.ReadLine();
+                        DateTime date = DateTime.Now;
+                        Save save = new Save(SaveName, player, context.GetDaysLeft(), acceptedDilemmas, date);
+                        saveList.Add(save);
+                        
+                        string jsonString = JsonSerializer.Serialize(saveList);
+                        File.WriteAllText("jsonfiles/save.json", jsonString);
+                        
+                        Console.WriteLine("You have saved");
+                        context.MakeDone();
+                        saved = true;
+                    }
+                  
                 } else if (input == 'n') {
                     context.MakeDone();
                     saved = true;
@@ -160,7 +248,11 @@ class Game
                     
                     acceptedDilemmas.Add(context.GetCurrent().GetName());
                     
-                    context.NewDay(world, player, newScore);
+                    if (!context.NewDay(world, player, newScore)) {
+                        saveList.Remove(currentSave);
+                        string jsonString = JsonSerializer.Serialize(saveList);
+                        File.WriteAllText("jsonfiles/save.json", jsonString);
+                    }
                     dealDone = true;
                 } else if (input == 'n') {
                     context.GetCurrent().Welcome();

@@ -1,5 +1,5 @@
 {
-  "billionaire": {
+  "Local Billionaire": {
     "dilemma": [
       "Billionaire: I thought my mind was playing a trick with me, Mr. {playerName}, what are you doing here. ",
       "{playerName}: oh just making my way around the city making some connections before the election, you know, helping the people i serve. ",
@@ -9,7 +9,7 @@
     ],
     "score": { "corruption": 30, "popularity": -20, "power": 20 }
   },
-  "lawyer": {
+  "Law Firm": {
     "dilemma": [
       "Lawyer: Welcome MR. {playerName} what brings you to my humble offices",
       "{playerName}: oh i wouldn\u0027t say humble, your place is massive, with beautiful offices, do you rent them out, I\u0027ve been looking around. ",
@@ -18,7 +18,7 @@
     ],
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
-  "bank": {
+  "Bank": {
     "dilemma": [
       "Bank manager: Well hello there {playerName}, i have a proposal for you. Theoretically, what would you say if I could give you access to a secret account with 500.000 dkk as a campaign contribution. ",
       "{playerName}: Well, no one would give the new town politician that amount of money, so I sound like you want something in return. ",
@@ -26,7 +26,7 @@
     ],
     "score": { "corruption": 35, "popularity": -15, "power": 15 }
   },
-  "festival": {
+  "Local Festival": {
     "dilemma": [
       "Festival organizer: Oh MR. {playerName} am i glad to see you. ",
       "{playerName}: always a pleasure, I was just in the neighborhood and thought i would swing by to see how the progress is going with the festival. ",
@@ -36,7 +36,7 @@
     ],
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
-  "shelter": {
+  "Homeless Shelter": {
     "dilemma": [
       "Staff: Oh, hello {playerName}. We didn\u0027t expect you to drop by the shelter today. What brings you here? ",
       "{playerName}: Just walking around the city and looking for people who needs some help.",
@@ -44,7 +44,7 @@
     ],
     "score": { "corruption": 0, "popularity": 15, "power": 0 }
   },
-  "sport": {
+  "Local Associations": {
     "dilemma": [
       "Club Volunteer: Hey, we\u0027re short on volunteers for Saturday\u0027s youth tournament. Could you give us a hand?",
       "{playerName}: I\u0027ve got other things to do. What\u0027s in it for me? ",
@@ -55,7 +55,7 @@
     ],
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
-  "company": {
+  "Private Company": {
     "dilemma": [
       "Company Manager: Hey, I need a favor. We\u0027re bidding on a municipal contract, and a good word from someone in the city would really help.",
       "{playerName}: You mean put in a recommendation?",
@@ -66,7 +66,7 @@
     ],
     "score": { "corruption": 15, "popularity": -5, "power": 20 }
   },
-  "farm": {
+  "Local Farm": {
     "dilemma": [
       "Farm Owner: Hello! I need your help! Could you assist me with reducing the cost of producing my goods?",
       "{playerName}: How would I do that?",
@@ -77,7 +77,7 @@
     ],
     "score": { "corruption": 15, "popularity": -10, "power": 5 }
   },
-  "construction": {
+  "Construction Site": {
     "dilemma": [
       "Construction Foreman: Glad you\u0027re here. We\u0027re expecting a safety inspection tomorrow, and there are a few issues that still need fixing.",
       "{playerName}: If they\u0027re not fixed, won\u0027t that be a problem?",
@@ -90,7 +90,7 @@
     ],
     "score": { "corruption": 30, "popularity": -10, "power": 10 }
   },
-  "hospital": {
+  "Hospital": {
     "dilemma": [
       "Staff: Hello {playerName}, what a surprise to see you here. in the wards. Are you out checking up on the local healthcare? ",
       "{playerName}: Just walking around and enjoying the city, before the election.",
@@ -98,7 +98,7 @@
     ],
     "score": { "corruption": 0, "popularity": 20, "power": 10 }
   },
-  "nursing": {
+  "Nursing Home": {
     "dilemma": [
       "{playerName}: Hello everyone, looks cosy in here ",
       "Staff: didn\u0027t expect you here {playerName}. What can we do for you ",
@@ -107,7 +107,7 @@
     ],
     "score": { "corruption": 0, "popularity": 15, "power": 10 }
   },
-  "school": {
+  "School": {
     "dilemma": [
       "Principal: Hello there {playerName}, Sorry to bother you but we have a school meeting at the hall today and maybe you could participate ",
       "{playerName}: And what were you thinking should do ",

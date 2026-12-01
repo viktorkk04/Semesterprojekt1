@@ -1,9 +1,1 @@
-{
-  "saveName": "Save1",
-  "player": {
-    "Name": "Marius",
-    "Score": { "corruption": 15, "popularity": 20, "power": 5 }
-  },
-  "daysLeft": 4,
-  "acceptedDilemmas": ["Local Farm"]
-}
+[{"saveName":"save1","player":{"Name":"Marius","Score":{"corruption":15,"popularity":20,"power":5}},"daysLeft":4,"acceptedDilemmas":["Local Farm"],"date":"2026-11-30T22:09:09.979064+01:00"}]
