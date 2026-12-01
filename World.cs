@@ -4,36 +4,39 @@ using System.Text.Json;
 class World
 {
   Space square;
-  Player player;
   Dictionary<string, AsciiArt> allArt;
+  public Player player { get; set; }
   
-  public World(Player player)
+  public World(Player player, List<String> acceptedDilemmas)
   {
     this.player = player; 
 
-    string jsonAllDilemma = File.ReadAllText("dilemma.json");
+    string jsonAllDilemma = File.ReadAllText("jsonfiles/dilemma.json");
     Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
 
-    string jsonAllArt = File.ReadAllText("Ascii.json");
+    string jsonAllArt = File.ReadAllText("jsonfiles/Ascii.json");
     allArt = JsonSerializer.Deserialize<Dictionary<string, AsciiArt>>(jsonAllArt);
+    foreach(String acceptedDilemma in acceptedDilemmas) {
+        allDilemma[acceptedDilemma].AcceptDilemma();
+    }
     
     Space square = new Space("Town Square", "You are now in the middle of the city.\nGo explore!");
     Space community = new Space("Community Neighborhood", "You look around.\nTo the north you see a local association.\nTo the east you see a homeless shelter.\nTo the south you see a local festival.\nThe west leads back to the town square.");
     Space industrial = new Space("Industrial Area", "You look around.\nTo the north you see a huge farm.\nTo the west you see a big company.\nTo the east you see a construction site.\nThe south leads back to the town square.");
     Space finance = new Space("Finance Square", "You look around.\nTo the north you see a bank.\nTo the west you see the mansion of a billionaire.\nTo the south you see a lawyer firm.\nThe east leads back to the town square.");
     Space service = new Space("Public service", "You look around.\nTo the west you see a hospital.\nTo the south you see a nursing home.\nTo the east you see a public school.\nThe north leads back to the town square.");
-    Space festival = new Space("Local Festival","Welcome to the Local Festival", allDilemma["festival"]);
-    Space shelter = new Space("Homeless Shelter","Welcome to the Homeless Shelter", allDilemma["shelter"]);
-    Space sport = new Space("Local Associations", "Welcome to the Local Associations! We're all very excited to host you!" , allDilemma["sport"]);
-    Space company = new Space("Private Company", "Welcome to the Private Company! Do you want to get down to business?", allDilemma["company"]);
-    Space farm = new Space("Local Farm", "Welcome to the Local Farm! Fresh produce for sale!", allDilemma["farm"]);
-    Space construction = new Space("Construction Site", "Welcome to the Construction Site! Watch out for heavy stuff!", allDilemma["construction"]);
-    Space bank = new Space("Bank","Welcome to the bank!", allDilemma["bank"]);
-    Space billionaire = new Space("Local Billionaire","The billionaire greets you!", allDilemma["billionaire"]);
-    Space lawyer = new Space("Law Firm", "Welcome to the law firm! All inquiries are welcome!", allDilemma["lawyer"]);
-    Space hospital = new Space("Hospital", "Welcome to the hospital! Hope you stay healthy!",allDilemma["hospital"]);
-    Space nursing = new Space("Nursing Home","Welcome to the nursing home! The elderly enjoys their time here",allDilemma["nursing"]);
-    Space school = new Space("School","Welcome to the school! Children greet you at the door!",allDilemma["school"]);
+    Space festival = new Space("Local Festival","Welcome to the Local Festival", allDilemma["Local Festival"]);
+    Space shelter = new Space("Homeless Shelter","Welcome to the Homeless Shelter", allDilemma["Homeless Shelter"]);
+    Space sport = new Space("Local Associations", "Welcome to the Local Associations! We're all very excited to host you!" , allDilemma["Local Associations"]);
+    Space company = new Space("Private Company", "Welcome to the Private Company! Do you want to get down to business?", allDilemma["Private Company"]);
+    Space farm = new Space("Local Farm", "Welcome to the Local Farm! Fresh produce for sale!", allDilemma["Local Farm"]);
+    Space construction = new Space("Construction Site", "Welcome to the Construction Site! Watch out for heavy stuff!", allDilemma["Construction Site"]);
+    Space bank = new Space("Bank","Welcome to the bank!", allDilemma["Bank"]);
+    Space billionaire = new Space("Local Billionaire","The billionaire greets you!", allDilemma["Local Billionaire"]);
+    Space lawyer = new Space("Law Firm", "Welcome to the law firm! All inquiries are welcome!", allDilemma["Law Firm"]);
+    Space hospital = new Space("Hospital", "Welcome to the hospital! Hope you stay healthy!",allDilemma["Hospital"]);
+    Space nursing = new Space("Nursing Home","Welcome to the nursing home! The elderly enjoys their time here",allDilemma["Nursing Home"]);
+    Space school = new Space("School","Welcome to the school! Children greet you at the door!",allDilemma["School"]);
 
     //edge from square
     square.AddEdge("north", industrial);
@@ -89,13 +92,10 @@ class World
   {
     return square;
   }
-  
-  public void SetPlayer(Player player)
-  {
-     this.player = player;
-  }
 
   public void GameOver() {
+      Highscore.AddPlayer(player);
+      
       Console.WriteLine("The game is now over");
       Console.WriteLine($"The electionday has come and the people has now voted, and your final score based upon your choices is {player.GetScore()}");
       Console.WriteLine("This score has had an influence in the results of your election");
@@ -108,7 +108,7 @@ class World
       Console.Write("\nPress any key to continue:");
       Console.ReadKey(intercept: true);
       Console.Clear();
-        if (player.GetScore().popularity >= 40) {
+        if (player.GetScore().popularity >= 60) {
             Console.WriteLine("The crowd erupts in applause");
             Console.Write("\nPress any key to continue:");
             Console.ReadKey(intercept: true);

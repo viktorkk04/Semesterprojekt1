@@ -42,16 +42,18 @@ class Context {
   
   public bool IsDone () { return done; }
 
-  public void NewDay (World world, Player player, string accepted, Score score) {
+  public bool NewDay (World world, Player player, string accepted, Score score) {
       daysLeft--;
       if (player.GetScore().corruption == 100) {
           Console.Clear();
           world.PrisonGameOver();
           MakeDone();
+          return false;
       } else if (daysLeft == 0) {
           Console.Clear();
           world.GameOver();
           MakeDone();
+          return false;
       } else {
           Console.Clear();
           current = world.GetEntry();
@@ -63,6 +65,7 @@ class Context {
           Console.ReadKey(intercept: true);
           Console.Clear();
           current.Welcome();
+          return true;
       }
   }
 }
