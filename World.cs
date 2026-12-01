@@ -93,7 +93,7 @@ class World
     return square;
   }
 
-  public void GameOver() {
+  public void GameOverMessage() {
       Highscore.AddPlayer(player);
       
       Console.WriteLine("The game is now over");
@@ -204,7 +204,7 @@ class World
         }
   }
 
-  public void PrisonGameOver() {
+  public void PrisonGameOverMessage() {
       Console.WriteLine("You have reached 100% corruption");
       Console.WriteLine("The police has begun an investigation and you have been put into custody");
       Console.WriteLine("You will face a judge soon where your sentence will be decided");

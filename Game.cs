@@ -238,7 +238,7 @@ class Game
           Console.WriteLine("Woopsie, I don't understand '" + command + "'");
           break;
         case "gameover" :            // Debug code - please remove
-            world.GameOver();        // Debug code - please remove
+            world.GameOverMessage();        // Debug code - please remove
             break;                   // Debug code - please remove
       }
     }
