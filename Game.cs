@@ -224,7 +224,7 @@ class Game
           Console.WriteLine("Woopsie, I don't understand '" + command + "'");
           break;
         case "gameover" :            // Debug code - please remove
-            world.GameOver();        // Debug code - please remove
+            world.GameOverMessage();        // Debug code - please remove
             break;                   // Debug code - please remove
       }
     }
@@ -244,7 +244,7 @@ class Game
 
   private static void GamePresentation() {
       Console.Clear();
-      Console.WriteLine("Welcome to Svendborg!"); 
+      Console.WriteLine("Welcome to Longcastle!"); 
       Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
       Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
       Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
