@@ -46,12 +46,12 @@ class Context {
       daysLeft--;
       if (player.GetScore().corruption == 100) {
           Console.Clear();
-          world.PrisonGameOver();
+          world.PrisonGameOverMessage();
           MakeDone();
           return false;
       } else if (daysLeft == 0) {
           Console.Clear();
-          world.GameOver();
+          world.GameOverMessage();
           MakeDone();
           return false;
       } else {
