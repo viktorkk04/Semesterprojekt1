@@ -4,6 +4,7 @@ using System.Text.Json;
 class World
 {
   Space square;
+  Dictionary<string, AsciiArt> allArt;
   public Player player { get; set; }
   
   public World(Player player, List<String> acceptedDilemmas)
@@ -13,6 +14,8 @@ class World
     string jsonAllDilemma = File.ReadAllText("jsonfiles/dilemma.json");
     Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
 
+    string jsonAllArt = File.ReadAllText("jsonfiles/Ascii.json");
+    allArt = JsonSerializer.Deserialize<Dictionary<string, AsciiArt>>(jsonAllArt);
     foreach(String acceptedDilemma in acceptedDilemmas) {
         allDilemma[acceptedDilemma].AcceptDilemma();
     }
@@ -130,6 +133,11 @@ class World
                     Console.ReadKey(intercept: true);
                     Console.Clear();
                     Console.WriteLine("But your power is not great enough to have the influence you want");
+
+                    foreach (string line in allArt["gameover"].Art)
+                    {
+                        Console.WriteLine(line);
+                    }
                     }
                 else if (player.GetScore().power >= 45 && player.GetScore().power <=70){
                     Console.WriteLine("Your first months are a mix of victories and defeats");
@@ -148,6 +156,11 @@ class World
                     Console.Clear();
                     Console.WriteLine("But you are not unstoppable");
                     Console.WriteLine("Your power can only do so much");
+
+                    foreach (string line in allArt["gameover"].Art)
+                    {
+                        Console.WriteLine(line);
+                    }
                     }
                 else if (player.GetScore().power > 70){
                 Console.WriteLine("Your influence spreads through the city like wildfire");
@@ -159,6 +172,11 @@ class World
                 Console.WriteLine("You reshape the city");
                 Console.WriteLine("You define its future");
                 Console.WriteLine("You are the most powerful leader in its history");
+
+                foreach (string line in allArt["gameover"].Art)
+                {
+                    Console.WriteLine(line);
+                }
                 }
         }
         else {
@@ -178,6 +196,11 @@ class World
             Console.ReadKey(intercept: true);
             Console.Clear();
             Console.WriteLine("Your journey ends here");
+
+            foreach (string line in allArt["gameover"].Art)
+            {
+                Console.WriteLine(line);
+            }
         }
   }
 
@@ -185,5 +208,10 @@ class World
       Console.WriteLine("You have reached 100% corruption");
       Console.WriteLine("The police has begun an investigation and you have been put into custody");
       Console.WriteLine("You will face a judge soon where your sentence will be decided");
+      // Print Game Over
+      foreach (string line in allArt["prison"].Art)
+      {
+          Console.WriteLine(line);
+      }
   }
 }

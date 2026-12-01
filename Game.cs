@@ -90,7 +90,7 @@ class Game
     Console.WriteLine($"Hello {player.GetName()}. These are your stats: {player.GetScore()}");
     Console.WriteLine($"You have {daysLeft} days until the election");
     Console.WriteLine("Write help to display a help message");
-    Console.Write("\nPress a button to start you campaign >");
+    Console.Write("\nPress a button to start your campaign >");
     Console.ReadKey();
     context.GetCurrent().Welcome();
 
@@ -248,7 +248,7 @@ class Game
       }
     }
     Console.WriteLine("");
-    Console.WriteLine("Game Over!");
+    Console.WriteLine("");
   }
 
   private static string[] GetParameters(string[] input)
