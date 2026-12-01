@@ -1,5 +1,5 @@
 {
-  "billionaire": {
+  "Local Billionaire": {
     "dilemma": [
       "Billionaire: I thought my mind was playing a trick with me, Mr. {playerName}, what are you doing here. ",
       "{playerName}: Oh just making my way around the city making some connections before the election, you know, helping the people i serve. ",
@@ -10,7 +10,7 @@
     "accepted":"You have choosen to prioritize yourself over the needs and values of the city you serve. If the city finds out they will not take it to kindly, but worse, you just stept over the law that upholds the city you love.",
     "score": { "corruption": 30, "popularity": -20, "power": 20 }
   },
-  "lawyer": {
+  "Law Firm": {
     "dilemma": [
       "Lawyer: Welcome Mr. {playerName} what brings you to my humble offices",
       "{playerName}: Oh i wouldn\u0027t say humble, your place is massive, with beautiful offices, do you rent them out, I\u0027ve been looking around. ",
@@ -20,7 +20,7 @@
     "accepted":"Only the owner of the building can evict a tenant, but you choose to use your power to make that decision for them. You took a bribe for your own personal gain, the People will not like that.",
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
-  "bank": {
+  "Bank": {
     "dilemma": [
       "Bank manager: Well hello there {playerName}, I have a proposal for you. Theoretically, what would you say if I could give you access to a secret account with 500.000 DKK as a campaign contribution. ",
       "{playerName}: Well, no one would give the new town politician that amount of money, so I sound like you want something in return. ",
@@ -29,7 +29,7 @@
     "accepted":"You have chosen to put your own needs above the people of the city. If they were to find out, they would not be happy.",
     "score": { "corruption": 35, "popularity": -15, "power": 15 }
   },
-  "festival": {
+  "Local Festival": {
     "dilemma": [
       "Festival organizer: Oh Mr. {playerName}, am I glad to see you. ",
       "{playerName}: Always a pleasure, I was just in the neighborhood and thought i would swing by to see how the progress is going with the festival. ",
@@ -40,7 +40,7 @@
     "accepted":"You chose to help the people and uphold a tradition. The city noticed your kindness and loves it.",
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
-  "shelter": {
+  "Homeless Shelter": {
     "dilemma": [
       "Staff: Oh, hello {playerName}. We didn\u0027t expect you to drop by the shelter today. What brings you here? ",
       "{playerName}: Just walking around the city and looking for people who needs some help.",
@@ -49,7 +49,7 @@
     "accepted":"The people see that you are kind to all, even the one's who cant give you anything back.",
     "score": { "corruption": 0, "popularity": 15, "power": 0 }
   },
-  "sport": {
+  "Local Associations": {
     "dilemma": [
       "Club Volunteer: Hey, we\u0027re short on volunteers for Saturday\u0027s youth tournament. Could you give us a hand?",
       "{playerName}: I\u0027ve got other things to do. What\u0027s in it for me? ",
@@ -61,7 +61,7 @@
     "accepted":"Your commitment to the city is admirable and people likes you for it.",
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
-  "company": {
+  "Private Company": {
     "dilemma": [
       "Company Manager: Hey, I need a favor. We\u0027re bidding on a municipal contract, and a good word from someone in the city would really help.",
       "{playerName}: You mean put in a recommendation?",
@@ -73,7 +73,7 @@
     "accepted":"The seller spreads the word that you are in the pocket of the company. The people of the city did not like that",
     "score": { "corruption": 15, "popularity": -5, "power": 20 }
   },
-  "farm": {
+  "Local Farm": {
     "dilemma": [
       "Farm Owner: Hello! I need your help! Could you assist me with reducing the cost of producing my goods?",
       "{playerName}: How would I do that?",
@@ -85,7 +85,7 @@
     "accepted":"You choose to neglect your duty to protect the city. After a few kids got sick, the produce had to be recalled and rumors of you taking a bribe and being behind it started to spread. The people did not like that.",
     "score": { "corruption": 15, "popularity": -10, "power": 5 }
   },
-  "construction": {
+  "Construction Site": {
     "dilemma": [
       "Construction Foreman: Glad you\u0027re here. We\u0027re expecting a safety inspection tomorrow, and there are a few issues that still need fixing.",
       "{playerName}: If they\u0027re not fixed, won\u0027t that be a problem?",
@@ -99,7 +99,7 @@
     "accepted":"A worker got injured on the construction site. The word that you don't care about the people of the city spreads and the trust to you fades.",
     "score": { "corruption": 30, "popularity": -10, "power": 10 }
   },
-  "hospital": {
+  "Hospital": {
     "dilemma": [
       "Staff: Hello {playerName}, what a surprise to see you here in the wards. Are you out checking up on the local healthcare? ",
       "{playerName}: Just walking around and enjoying the city, before the election.",
@@ -108,7 +108,7 @@
     "accepted":"The people of the city sees you take time out your busy schedule to care about the sick kids. They gain trust in you.",
     "score": { "corruption": 0, "popularity": 20, "power": 10 }
   },
-  "nursing": {
+  "Nursing Home": {
     "dilemma": [
       "{playerName}: Hello everyone, looks cozy in here ",
       "Staff: didn\u0027t expect you here {playerName}. What can we do for you ",
@@ -118,7 +118,7 @@
     "accepted":"The people get to see that you care about everybody, not just your core voters. They like that.",
     "score": { "corruption": 0, "popularity": 15, "power": 10 }
   },
-  "school": {
+  "School": {
     "dilemma": [
       "Principal: Hello there {playerName}, Sorry to bother you but we have a school meeting at the hall today and maybe you could participate ",
       "{playerName}: And what were you thinking should do ",
