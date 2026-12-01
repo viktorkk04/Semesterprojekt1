@@ -31,7 +31,7 @@
   },
   "Local Festival": {
     "dilemma": [
-      "Festival organizer: Oh Mr. {playerName}, am I glad to see you. ",
+      "Festival organizer: Oh Mr. {playerName}, am I glad to see you!. ",
       "{playerName}: Always a pleasure, I was just in the neighborhood and thought i would swing by to see how the progress is going with the festival. ",
       "Festival organizer: Well {playerName}, we are trying to get accessibility ramps throughout the festival, but it will put us over the budget. ",
       "{playerName}: Oh I am so sorry to hear, is there anything I could do. ",
