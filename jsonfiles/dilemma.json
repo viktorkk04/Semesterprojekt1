@@ -17,8 +17,8 @@
       "Lawyer: Well we want to, you know to give something more to the city, but we run into a problem. You see prosecuting everyone for everything takes a lot of associates and space. ",
       "{playerName}: But if we could get our hands on the bottom floor from the people at r\u00F8dekors we could expand. You know, I have some leverage over some of them and with a little help from you we could kick them out and find a nice office for you. "
     ],
-    "accepted":"Only the owner of the building can evict a tenant, but you choose to use your power to make that decision for them. You took a bribe for your own personal gain, the People will not like that.",
-    "score": { "corruption": 0, "popularity": 20, "power": 5 }
+    "accepted":"Only the owner of the building can evict a tenant, but you choose to use your power to make that decision for them. You have not even been elected yet, but already act like you are above all rules the city. The People will not like that.",
+    "score": { "corruption": 30, "popularity": 20, "power": 5 }
   },
   "Bank": {
     "dilemma": [
