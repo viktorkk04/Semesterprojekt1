@@ -16,6 +16,7 @@ class World
 
     string jsonAllArt = File.ReadAllText("jsonfiles/Ascii.json");
     allArt = JsonSerializer.Deserialize<Dictionary<string, AsciiArt>>(jsonAllArt);
+    
     foreach(String acceptedDilemma in acceptedDilemmas) {
         allDilemma[acceptedDilemma].AcceptDilemma();
     }

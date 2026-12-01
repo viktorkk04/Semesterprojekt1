@@ -73,7 +73,6 @@ class Game
         }
 
     } catch (JsonException) {
-        // Welcome message
         GamePresentation();
         player = new Player(NameCreation(name), score);
     }
