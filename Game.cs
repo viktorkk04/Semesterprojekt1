@@ -218,6 +218,7 @@ class Game
           Console.WriteLine(" - interact    Interact with a room");
           Console.WriteLine(" - map         Diaplay map and current location");
           Console.WriteLine(" - status      To see your status");
+          Console.WriteLine(" - highscore  Display a list of players scores");
           Console.WriteLine(" - help        Display a help message");
           break;
         case "interact":
@@ -243,12 +244,13 @@ class Game
                 
                 if (input == 'y') {
                     CurrentDilemma.AcceptDilemma();
+                    string newAccepted = CurrentDilemma.GetAccepted();
                     Score newScore = CurrentDilemma.GetScore();
                     player.CalculateScore(newScore);
                     
                     acceptedDilemmas.Add(context.GetCurrent().GetName());
                     
-                    if (!context.NewDay(world, player, newScore)) {
+                    if (!context.NewDay(world, player, newAccepted, newScore)) {
                         saveList.Remove(currentSave);
                         string jsonString = JsonSerializer.Serialize(saveList);
                         File.WriteAllText("jsonfiles/save.json", jsonString);
@@ -276,11 +278,21 @@ class Game
             Console.ReadKey(intercept: true);
             Console.Clear();
             context.GetCurrent().Welcome();
-            
+            break;
+        case "highscore" :
+            Console.Clear();
+            Highscore.DisplayHighscores();
+            Console.Write("\nPress any key to exit highscore menu:");
+            Console.ReadKey(intercept: true);
+            Console.Clear();
+            context.GetCurrent().Welcome();
             break;
         default:
           Console.WriteLine("Woopsie, I don't understand '" + command + "'");
           break;
+        case "gameover" :            // Debug code - please remove
+            world.GameOver();        // Debug code - please remove
+            break;                   // Debug code - please remove
       }
     }
     Console.WriteLine("");

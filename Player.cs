@@ -22,4 +22,15 @@ public class Player {
     public override string ToString() {
         return $"Player: {Name}, Score: {Score}";
     }
+
+    // Method for displaying the player's score together with their _name
+    public void DisplayScore()
+    {
+        Console.WriteLine(
+            $"{Name,-10}" +
+            $"{Score.power,10}" +
+            $"{Score.corruption,15}" +
+            $"{Score.popularity,15}"
+        );
+    }
 }
