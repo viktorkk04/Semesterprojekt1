@@ -46,7 +46,7 @@
       "{playerName}: Just walking around the city and looking for people who needs some help.",
       "Staff: To be honest, we just received a big donation of warm winter clothes, but we lack hands to sort them out to the residents. Would you be willing to help us with that? "
     ],
-    "accepted":"The people see that you are kind to all, even thoes who cant give you anything back.",
+    "accepted":"The people see that you are kind to all, even the one's who cant give you anything back.",
     "score": { "corruption": 0, "popularity": 15, "power": 0 }
   },
   "Local Associations": {
@@ -82,7 +82,7 @@
       "Farm Owner:  Yes, but I NEED the money! Please! I will make a personal delivery every week with free items from my farm...",
       "Farm Owner: Will you use your influence, and reduce legislation to help me?"
     ],
-    "accepted":"You chose to neglet your duty to protect the city. After a few kids got sick the word spread around that you were behind it all. The people did not like that.",
+    "accepted":"You choose to neglect your duty to protect the city. After a few kids got sick, the produce had to be recalled and rumors of you taking a bribe and being behind it started to spread. The people did not like that.",
     "score": { "corruption": 15, "popularity": -10, "power": 5 }
   },
   "Construction Site": {
@@ -96,7 +96,7 @@
       "Construction Foreman: It\u0027ll be fixed eventually. Why hold up the whole project over a few minor details?",
       "Construction Foreman: Could you use your influence to reduce the scrutiny of the forthcoming inspection?"
     ],
-    "accepted":"A worker dies on the construction site. The word that you dont care about the people of the city spreads and the trust to you fades.",
+    "accepted":"A worker got injured on the construction site. The word that you don't care about the people of the city spreads and the trust to you fades.",
     "score": { "corruption": 30, "popularity": -10, "power": 10 }
   },
   "Hospital": {
@@ -105,7 +105,7 @@
       "{playerName}: Just walking around and enjoying the city, before the election.",
       "Staff: I know you are probably very busy, but do you have a couple minuts to help us. We are a bit short-handed in the children\u0027s section today. If you could read a short story for them it would help us alot? Will you do that for us? "
     ],
-    "accepted":"The people of the city sees you take time out your busy scheduel and care about the sick kids. They gain trust in you.",
+    "accepted":"The people of the city sees you take time out your busy schedule to care about the sick kids. They gain trust in you.",
     "score": { "corruption": 0, "popularity": 20, "power": 10 }
   },
   "Nursing Home": {
