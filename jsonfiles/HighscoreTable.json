@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "jeppe",
+    "Score": {
+      "corruption": 30,
+      "popularity": 20,
+      "power": 10
+    }
+  },
+  {
+    "Name": "marius",
+    "Score": {
+      "corruption": 15,
+      "popularity": 20,
+      "power": 5
+    }
+  },
+  {
+    "Name": "Jeppe",
+    "Score": {
+      "corruption": 0,
+      "popularity": 30,
+      "power": 0
+    }
+  }
+]
