@@ -47,7 +47,7 @@ class Game
                 }
                 
                 while (!choosingSave) {
-                    Console.Write("\nTo select a save. Write its name: ");
+                    Console.Write("\nTo select a save. Write the save name: ");
                     string saveInput = Console.ReadLine();
     
                     if (saveList.Count < 1) {
