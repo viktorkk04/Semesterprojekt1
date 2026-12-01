@@ -19,63 +19,58 @@ class Game
     bool gameCreation = false;
     bool choosingSave = false;
     Save? currentSave = null;
+
+    string jsonSave = File.Exists("jsonfiles/save.json")
+        ? File.ReadAllText("jsonfiles/save.json")
+        : "[]";
+    saveList = JsonSerializer.Deserialize<List<Save>>(jsonSave);
+
+    Console.WriteLine("Start a new game or use a save?");
+    Console.WriteLine("1: Start new game");
+    Console.WriteLine("2: Use a save");
     
-    try {
-        string jsonSave = File.ReadAllText("jsonfiles/save.json");
-        saveList = JsonSerializer.Deserialize<List<Save>>(jsonSave);
+    while(!gameCreation) {
+        char input = Console.ReadKey(intercept: true).KeyChar;
+        if (input == '1') {
+            gameCreation = true;
 
-        Console.WriteLine("Start a new game or use a save?");
-        Console.WriteLine("1: Start new game");
-        Console.WriteLine("2: Use a save");
-        
-        while(!gameCreation) {
-            char input = Console.ReadKey(intercept: true).KeyChar;
-            if (input == '1') {
-                gameCreation = true;
-
-                GamePresentation();
-                player = new Player(NameCreation(name), score);
-                
-            } else if (input == '2') {
-                gameCreation = true;
-                Console.Clear();
-                
-                foreach(Save save in saveList){
-                    Console.WriteLine(save);
-                }
-                
-                while (!choosingSave) {
-                    Console.Write("\nTo select a save. Write its name: ");
+            GamePresentation();
+            player = new Player(NameCreation(name), score);
+            
+        } else if (input == '2') {
+            gameCreation = true;
+            Console.Clear();
+            
+            foreach(Save save in saveList){
+                Console.WriteLine(save);
+            }
+            
+            while (!choosingSave) {
+                if (saveList.Count == 0) {
+                    Console.WriteLine("You have no saves.");
+                    Console.WriteLine("Press a key to start new Game");
+                    Console.ReadKey(intercept:true);
+                    break;
+                } else {
+                    Console.Write("\nTo select a save. Write the save name: ");
                     string saveInput = Console.ReadLine();
-    
-                    if (saveList.Count < 1) {
-                        Console.WriteLine("You have no saves.");
-                        Console.WriteLine("Press a key to start new Game");
-                        Console.ReadKey(intercept:true);
-                        break;
-                    } else {
-                        foreach(Save save in saveList) {
-                            if (saveInput == save.saveName) {
-                                player = save.player;
-                                daysLeft = save.daysLeft;
-                                choosingSave = true;
-                                currentSave = save;
-                                acceptedDilemmas = save.acceptedDilemmas;
-                            } else {
-                                Console.WriteLine("That save name does not exist...");
-                            }
+                    
+                    foreach(Save save in saveList) {
+                        if (saveInput == save.saveName) {
+                            player = save.player;
+                            daysLeft = save.daysLeft;
+                            choosingSave = true;
+                            currentSave = save;
+                            acceptedDilemmas = save.acceptedDilemmas;
+                        } else {
+                            Console.WriteLine("That save name does not exist...");
                         }
                     }
                 }
-            } else {
-                continue;
             }
+        } else {
+            continue;
         }
-
-    } catch (JsonException) {
-        // Welcome message
-        GamePresentation();
-        player = new Player(NameCreation(name), score);
     }
 
     world = new World(player, acceptedDilemmas);
@@ -243,7 +238,7 @@ class Game
           Console.WriteLine("Woopsie, I don't understand '" + command + "'");
           break;
         case "gameover" :            // Debug code - please remove
-            world.GameOver();        // Debug code - please remove
+            world.GameOverMessage();        // Debug code - please remove
             break;                   // Debug code - please remove
       }
     }

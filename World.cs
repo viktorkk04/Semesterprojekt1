@@ -4,7 +4,7 @@ using System.Text.Json;
 class World
 {
   Space square;
-  Dictionary<string, AsciiArt> allArt;
+  Dictionary<string, Ascii> allArt;
   public Player player { get; set; }
   
   public World(Player player, List<String> acceptedDilemmas)
@@ -15,7 +15,7 @@ class World
     Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
 
     string jsonAllArt = File.ReadAllText("jsonfiles/Ascii.json");
-    allArt = JsonSerializer.Deserialize<Dictionary<string, AsciiArt>>(jsonAllArt);
+    allArt = JsonSerializer.Deserialize<Dictionary<string, Ascii>>(jsonAllArt);
     foreach(String acceptedDilemma in acceptedDilemmas) {
         allDilemma[acceptedDilemma].AcceptDilemma();
     }
@@ -93,7 +93,7 @@ class World
     return square;
   }
 
-  public void GameOver() {
+  public void GameOverMessage() {
       Highscore.AddPlayer(player);
       
       Console.WriteLine("The game is now over");
@@ -204,7 +204,7 @@ class World
         }
   }
 
-  public void PrisonGameOver() {
+  public void PrisonGameOverMessage() {
       Console.WriteLine("You have reached 100% corruption");
       Console.WriteLine("The police has begun an investigation and you have been put into custody");
       Console.WriteLine("You will face a judge soon where your sentence will be decided");

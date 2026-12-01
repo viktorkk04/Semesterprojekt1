@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Personal save files and highscore files
+jsonfiles/HighscoreTable.json
+jsonfiles/save.json
