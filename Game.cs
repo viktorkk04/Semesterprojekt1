@@ -32,33 +32,10 @@ class Game
             char input = Console.ReadKey(intercept: true).KeyChar;
             if (input == '1') {
                 gameCreation = true;
-    
-                // Welcome message
-                Console.Clear();
-                Console.WriteLine("Welcome to Svendborg!"); 
-                Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
-                Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
-                Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
-                Console.WriteLine("You need 60% popularity to get elected for office. Be careful that you do not reach 100% corruption.");
-                Console.WriteLine();
+
+                GamePresentation();
+                player = new Player(NameCreation(name), score);
                 
-                // Player Creation and world creation
-                Console.WriteLine("What is your name?");
-                Console.Write("\n> ");
-                bool nameCreation = false;
-    
-                while (!nameCreation) {
-                    string inputName = Console.ReadLine();
-                    if (inputName == "") {
-                        Console.Write("> ");
-                        continue;
-                    } else {
-                        nameCreation = true;
-                        name = inputName;
-                    }
-                }
-    
-                player = new Player(name, score);
             } else if (input == '2') {
                 gameCreation = true;
                 Console.Clear();
@@ -97,35 +74,10 @@ class Game
 
     } catch (JsonException) {
         // Welcome message
-        Console.Clear();
-        Console.WriteLine("Welcome to Svendborg!"); 
-        Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
-        Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
-        Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
-        Console.WriteLine("You need 60% popularity to get elected for office. Be careful that you do not reach 100% corruption.");
-        Console.WriteLine();
-        
-        // Player Creation and world creation
-        Console.WriteLine("What is your name?");
-        Console.Write("\n> ");
-        bool nameCreation = false;
-
-        while (!nameCreation) {
-            string inputName = Console.ReadLine();
-            if (inputName == "") {
-                Console.Write("> ");
-                continue;
-            } else {
-                nameCreation = true;
-                name = inputName;
-            }
-        }
-
-        player = new Player(name, score);
+        GamePresentation();
+        player = new Player(NameCreation(name), score);
     }
 
-    
-    
     world = new World(player, acceptedDilemmas);
     context = new Context(world.GetEntry(), daysLeft);
     
@@ -307,5 +259,34 @@ class Game
       output[i] = input[i + 1].ToLower();
     }
     return output; //The output is then returned.
+  }
+
+  private static void GamePresentation() {
+      Console.Clear();
+      Console.WriteLine("Welcome to Svendborg!"); 
+      Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
+      Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
+      Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
+      Console.WriteLine("You need 60% popularity to get elected for office. Be careful that you do not reach 100% corruption.");
+      Console.WriteLine();
+  }
+
+  private static string NameCreation(string name) {
+      // Player Creation and world creation
+      Console.WriteLine("What is your name?");
+      Console.Write("\n> ");
+      bool nameCreation = false;
+
+      while (!nameCreation) {
+          string inputName = Console.ReadLine();
+          if (inputName == "") {
+              Console.Write("> ");
+              continue;
+          } else {
+              nameCreation = true;
+              name = inputName;
+          }
+      }
+      return name;
   }
 } 
