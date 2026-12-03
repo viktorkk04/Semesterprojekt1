@@ -2,7 +2,7 @@ namespace Data;
 using System.Text.Json;
 using Domain;
 
-public class JsonManager<T> {
+public class JsonManager {
     public string FILE_NAME;
     public JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
 
@@ -10,12 +10,12 @@ public class JsonManager<T> {
         this.FILE_NAME = fileName;
     }
 
-    public void SaveToFile (List<T> list) {
+    public void SaveToFile<T> (List<T> list) {
         string jsonString = JsonSerializer.Serialize(list, options);
         File.WriteAllText(FILE_NAME, jsonString);
     }
 
-    public List<T> OpenFromFile(List<T> list) {
+    public List<T> OpenFromFile<T>(List<T> list) {
         string jsonString = File.Exists(FILE_NAME)
             ? File.ReadAllText(FILE_NAME)
             : "[]";
@@ -31,5 +31,11 @@ public class JsonManager<T> {
                     ?? new();
             }
         return list;
+    }
+
+    public Dictionary<TKey, TValue> OpenFromFile<TKey,TValue>(Dictionary<TKey, TValue> dict) {
+        string jsonAll = File.ReadAllText(FILE_NAME);
+        dict = JsonSerializer.Deserialize<Dictionary<TKey, TValue>>(jsonAll);
+        return dict;
     }
 }

@@ -1,3 +1,4 @@
+namespace Domain;
 using System.Text.Json.Serialization;
 
 public class Ascii

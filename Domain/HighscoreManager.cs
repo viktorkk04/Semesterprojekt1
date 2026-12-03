@@ -10,7 +10,7 @@ static class Highscore {
     static string fileName = "./Data/jsonfiles/HighscoreTable.json";
     static JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
     */
-    static JsonManager<Player> SaveJsonManager = new JsonManager<Player>("./Data/jsonfiles/HighscoreTable.json");
+    static JsonManager SaveJsonManager = new JsonManager("./Data/jsonfiles/HighscoreTable.json");
 
     // Method for filling the 'players' list with the values from the json file
     static void CreateHighscoreList() {

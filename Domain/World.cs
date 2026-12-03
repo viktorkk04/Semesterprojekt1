@@ -1,6 +1,7 @@
 namespace Domain;
 using System.Text.Json;
 using Presentation;
+using Data;
 /* World class for modeling the entire in-game world
  */
 
@@ -8,20 +9,30 @@ class World
 {
   Space square;
   Dictionary<string, Ascii> allArt;
+  Dictionary<string, Dilemma> allDilemma;
   public Player player { get; set; }
   
   public World(Player player, List<String> acceptedDilemmas)
   {
     this.player = player; 
 
-    string jsonAllDilemma = File.ReadAllText("./Data/jsonfiles/dilemma.json");
-    Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
-
-    string jsonAllArt = File.ReadAllText("./Data/jsonfiles/Ascii.json");
-    allArt = JsonSerializer.Deserialize<Dictionary<string, Ascii>>(jsonAllArt);
+    JsonManager dilemmaJsonManager = new JsonManager("./Data/jsonfiles/dilemma.json");
+    allDilemma = dilemmaJsonManager.OpenFromFile(allDilemma);
+    
     foreach(String acceptedDilemma in acceptedDilemmas) {
         allDilemma[acceptedDilemma].AcceptDilemma();
     }
+    
+    JsonManager asciiJsonManager = new JsonManager("./Data/jsonfiles/Ascii.json");
+    allArt = asciiJsonManager.OpenFromFile(allArt);
+    
+    /*
+    string jsonAllDilemma = File.ReadAllText("./Data/jsonfiles/dilemma.json");
+    Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
+    
+    string jsonAllArt = File.ReadAllText("./Data/jsonfiles/Ascii.json");
+    allArt = JsonSerializer.Deserialize<Dictionary<string, Ascii>>(jsonAllArt);
+    */
     
     Space square = new Space("Town Square", "You are now in the middle of the city.\nGo explore!");
     Space community = new Space("Community Neighborhood", "You look around.\nTo the north you see a local association.\nTo the east you see a homeless shelter.\nTo the south you see a local festival.\nThe west leads back to the town square.");

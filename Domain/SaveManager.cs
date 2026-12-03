@@ -9,7 +9,7 @@ static class SaveManager {
     static string FILE_NAME = "jsonfiles/save.json";
     static JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
     */
-    static JsonManager<Save> SaveJsonManager = new JsonManager<Save>("./Data/jsonfiles/save.json");
+    static JsonManager SaveJsonManager = new JsonManager("./Data/jsonfiles/save.json");
 
     static public void CreateSaveList() {
         SaveList = SaveJsonManager.OpenFromFile(SaveList);
