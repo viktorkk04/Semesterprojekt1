@@ -1,1 +1,19 @@
-[{"saveName":"save2","player":{"Name":"","Score":{"corruption":45,"popularity":10,"power":15}},"daysLeft":3,"acceptedDilemmas":["Local Farm","Construction Site"],"date":"2026-12-03T12:29:13.09911+01:00"}]
+[
+  {
+    "saveName": "save2",
+    "player": {
+      "Name": "",
+      "Score": {
+        "corruption": 45,
+        "popularity": 10,
+        "power": 15
+      }
+    },
+    "daysLeft": 3,
+    "acceptedDilemmas": [
+      "Local Farm",
+      "Construction Site"
+    ],
+    "date": "2026-12-03T12:29:13.09911+01:00"
+  }
+]

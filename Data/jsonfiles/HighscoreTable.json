@@ -6,5 +6,13 @@
       "popularity": 30,
       "power": 0
     }
+  },
+  {
+    "Name": "marius",
+    "Score": {
+      "corruption": 0,
+      "popularity": 45,
+      "power": 0
+    }
   }
 ]

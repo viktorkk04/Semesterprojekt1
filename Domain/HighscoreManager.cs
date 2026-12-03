@@ -2,29 +2,19 @@ namespace Domain;
 
 // Keeps track of the players' scores and sorts them by the best combined score
 using System.Text.Json;
+using Data;
 
 static class Highscore {
     static public List<Player> players { get; set; } = new();
+    /*
     static string fileName = "./Data/jsonfiles/HighscoreTable.json";
     static JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+    */
+    static JsonManager<Player> SaveJsonManager = new JsonManager<Player>("./Data/jsonfiles/HighscoreTable.json");
 
     // Method for filling the 'players' list with the values from the json file
     static void CreateHighscoreList() {
-        // Read the file if it exists
-        string jsonString = File.Exists(fileName)
-            ? File.ReadAllText(fileName)
-            : "";
-    
-        // Deserialize or create an empty list
-        if (string.IsNullOrWhiteSpace(jsonString))
-        {
-            players = new List<Player>();
-        }
-        else
-        {
-            players = JsonSerializer.Deserialize<List<Player>>(jsonString)
-                ?? new();
-        }
+        players = SaveJsonManager.OpenFromFile(players);
     }
 
     // Method for adding the current player to the json file
@@ -48,12 +38,8 @@ static class Highscore {
             // add the player to the list
             players.Add(currentPlayer);
         }
-            
-        // Serialize the entire list
-        string updatedJsonString = JsonSerializer.Serialize(players, options);
-    
-        // Save the updated list
-        File.WriteAllText(fileName, updatedJsonString);
+
+        SaveJsonManager.SaveToFile(players);
     }
 
     // Method for displaying the highscore list

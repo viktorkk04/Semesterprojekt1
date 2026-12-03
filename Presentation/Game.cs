@@ -15,7 +15,7 @@ class Game
     Score score = new Score(0, 30, 0);
     Player player = new Player("", score);
     string name = "";
-    int daysLeft = 5;
+    int daysLeft = 1;
     List<string> acceptedDilemmas = new List<string>();
     SaveManager.CreateSaveList();
 
