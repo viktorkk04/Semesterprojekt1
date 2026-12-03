@@ -3,24 +3,14 @@ using System.Text.Json;
 static class SaveManager {
     static public List<Save> SaveList { get; set; } = new();
     static public Save CurrentSave { get; set; } = new();
+    /*
     static string FILE_NAME = "jsonfiles/save.json";
     static JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+    */
+    static JsonManager SaveJsonManager = new JsonManager("jsonfiles/save.json");
 
     static public void CreateSaveList() {
-        string jsonString = File.Exists(FILE_NAME)
-            ? File.ReadAllText(FILE_NAME)
-            : "[]";
-
-            // Deserialize or create an empty list
-            if (string.IsNullOrWhiteSpace(jsonString))
-            {
-                SaveList = new List<Save>();
-            }
-            else
-            {
-                SaveList = JsonSerializer.Deserialize<List<Save>>(jsonString)
-                    ?? new();
-            }
+        SaveJsonManager.OpenFromFile(SaveList);
     }
 
     static public void AddSave(Player player, int daysLeft, List<string> acceptedDilemmas) {
@@ -38,15 +28,12 @@ static class SaveManager {
         CurrentSave.date = DateTime.Now;
 
         SaveList.Add(CurrentSave);
-
-        string jsonString = JsonSerializer.Serialize(SaveManager.SaveList);
-        File.WriteAllText(FILE_NAME, jsonString);
+        SaveJsonManager.SaveToFile(SaveManager.SaveList);
     }
 
     static public void RemoveSave(Save save) {
         SaveList.Remove(save);
         
-        string jsonString = JsonSerializer.Serialize(SaveManager.SaveList);
-        File.WriteAllText(FILE_NAME, jsonString);
+        SaveJsonManager.SaveToFile(SaveManager.SaveList);
     }
 }
