@@ -1,3 +1,5 @@
+namespace Domain;
+
 class Dilemma
 {
     public List<string> dilemma { get; set; } = new List<string>();

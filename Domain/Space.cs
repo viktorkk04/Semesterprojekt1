@@ -1,3 +1,5 @@
+namespace Domain;
+
 /* Space class for modeling spaces (rooms, caves, ...)
  */
 

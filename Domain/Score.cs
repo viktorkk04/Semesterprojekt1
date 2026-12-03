@@ -1,3 +1,5 @@
+namespace Domain;
+
 public class Score {
     public int corruption { get; private set; }
     public int popularity { get; private set; }

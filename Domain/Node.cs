@@ -1,3 +1,5 @@
+namespace Domain;
+
 /* Node class for modeling graphs
  */
 

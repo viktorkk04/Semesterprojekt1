@@ -1,9 +1,11 @@
+namespace Domain;
+
 // Keeps track of the players' scores and sorts them by the best combined score
 using System.Text.Json;
 
 static class Highscore {
     static public List<Player> players { get; set; } = new();
-    static string fileName = "jsonfiles/HighscoreTable.json";
+    static string fileName = "./Data/jsonfiles/HighscoreTable.json";
     static JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
 
     // Method for filling the 'players' list with the values from the json file

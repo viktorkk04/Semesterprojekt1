@@ -1,3 +1,6 @@
+namespace Presentation;
+using Domain;
+
 class Map{
     string[] emoji = {"🌽", "🏭","🦺", "💼", "🏦", "⚽", "🤑", "📈", "🏢", "🏡","🍲","📜", "🎡", "🏥","🤝","🏫", "👵"};
     int[] location = {1,3,2,5,2,3,1,0};

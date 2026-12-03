@@ -1,3 +1,5 @@
+namespace Domain;
+
 public class Save {
     public string saveName { get; set; }
     public Player player { get; set; } 

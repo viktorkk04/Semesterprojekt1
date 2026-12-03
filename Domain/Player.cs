@@ -1,3 +1,5 @@
+namespace Domain;
+
 public class Player {
     public string Name { get; private set; }
     public Score Score { get; private set; }

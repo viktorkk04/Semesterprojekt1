@@ -1,6 +1,9 @@
+namespace Domain;
+using System.Text.Json;
+using Presentation;
 /* World class for modeling the entire in-game world
  */
-using System.Text.Json;
+
 class World
 {
   Space square;
@@ -11,10 +14,10 @@ class World
   {
     this.player = player; 
 
-    string jsonAllDilemma = File.ReadAllText("jsonfiles/dilemma.json");
+    string jsonAllDilemma = File.ReadAllText("./Data/jsonfiles/dilemma.json");
     Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
 
-    string jsonAllArt = File.ReadAllText("jsonfiles/Ascii.json");
+    string jsonAllArt = File.ReadAllText("./Data/jsonfiles/Ascii.json");
     allArt = JsonSerializer.Deserialize<Dictionary<string, Ascii>>(jsonAllArt);
     foreach(String acceptedDilemma in acceptedDilemmas) {
         allDilemma[acceptedDilemma].AcceptDilemma();

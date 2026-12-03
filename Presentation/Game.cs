@@ -1,6 +1,9 @@
+namespace Presentation;
+using System.Text.Json;
+using Domain;
 /* Main class for launching the game
  */
-using System.Text.Json;
+
 class Game
 {
     static World world;

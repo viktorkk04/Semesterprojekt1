@@ -1,3 +1,5 @@
+namespace Domain;
+using Presentation;
 /* Context class to hold all context relevant to a session.
  */
 

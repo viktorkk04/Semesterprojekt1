@@ -1,4 +1,6 @@
+namespace Domain;
 using System.Text.Json;
+using Data;
 
 static class SaveManager {
     static public List<Save> SaveList { get; set; } = new();
@@ -7,10 +9,10 @@ static class SaveManager {
     static string FILE_NAME = "jsonfiles/save.json";
     static JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
     */
-    static JsonManager SaveJsonManager = new JsonManager("jsonfiles/save.json");
+    static JsonManager SaveJsonManager = new JsonManager("./Data/jsonfiles/save.json");
 
     static public void CreateSaveList() {
-        SaveJsonManager.OpenFromFile(SaveList);
+        SaveList = SaveJsonManager.OpenFromFile(SaveList);
     }
 
     static public void AddSave(Player player, int daysLeft, List<string> acceptedDilemmas) {
@@ -18,6 +20,8 @@ static class SaveManager {
         CurrentSave.daysLeft = daysLeft;
         CurrentSave.acceptedDilemmas = acceptedDilemmas;
         CurrentSave.date = DateTime.Now;
+
+        SaveJsonManager.SaveToFile(SaveManager.SaveList);
     }
 
     static public void AddSave(string saveName, Player player, int daysLeft, List<string> acceptedDilemmas) {
