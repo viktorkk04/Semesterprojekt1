@@ -1,11 +1,11 @@
 namespace Domain;
 
 public class Save {
-    public string saveName { get; set; }
-    public Player player { get; set; } 
-    public int daysLeft { get; set; }
-    public List<string> acceptedDilemmas {get ; set;}
-    public DateTime date { get; set; }
+    public string saveName { get; private set; }
+    public Player player { get; private set; } 
+    public int daysLeft { get; private set; }
+    public List<string> acceptedDilemmas { get ; private set;}
+    public DateTime date { get; private set; }
 
     public Save() {}
 

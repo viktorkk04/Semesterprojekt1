@@ -3,8 +3,8 @@ using System.Text.Json;
 using Domain;
 
 public class JsonManager {
-    public string FILE_NAME;
-    public JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+    private string FILE_NAME;
+    private JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
 
     public JsonManager (string fileName) {
         this.FILE_NAME = fileName;
