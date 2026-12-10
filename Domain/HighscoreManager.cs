@@ -21,19 +21,19 @@ static class Highscore {
     static public void AddPlayer(Player currentPlayer)
     {
         CreateHighscoreList();
-        
+
         // Find a player with the same name
         Player? existingPlayer = players.FirstOrDefault(
-            p => p.GetName() == currentPlayer.GetName()
+            p => p.Name == currentPlayer.Name
         );
-        
+
         // if the player name already exists in the list
         if (existingPlayer != null)
         {
             // Update the score for that player
-            existingPlayer.SetScore(currentPlayer.GetScore());
+            existingPlayer.Score = currentPlayer.Score;
         }
-        else 
+        else
         {
             // add the player to the list
             players.Add(currentPlayer);
@@ -52,7 +52,7 @@ static class Highscore {
         \___ \| |  | | | | |_) |  _| \___ \
          ___) | |__| |_| |  _ <| |___ ___) |
         |____/ \____\___/|_| \_\_____|____/
-        
+
         """);
 
         Console.WriteLine(
@@ -68,7 +68,7 @@ static class Highscore {
         }
     }
 
-    
-    
+
+
 
 }

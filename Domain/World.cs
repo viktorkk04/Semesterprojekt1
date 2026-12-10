@@ -11,29 +11,29 @@ class World
   Dictionary<string, Ascii> allArt;
   Dictionary<string, Dilemma> allDilemma;
   public Player player { get; set; }
-  
+
   public World(Player player, List<String> acceptedDilemmas)
   {
-    this.player = player; 
+    this.player = player;
 
     JsonManager dilemmaJsonManager = new JsonManager("./Data/jsonfiles/dilemma.json");
     allDilemma = dilemmaJsonManager.OpenFromFile(allDilemma);
-    
+
     foreach(String acceptedDilemma in acceptedDilemmas) {
         allDilemma[acceptedDilemma].AcceptDilemma();
     }
-    
+
     JsonManager asciiJsonManager = new JsonManager("./Data/jsonfiles/Ascii.json");
     allArt = asciiJsonManager.OpenFromFile(allArt);
-    
+
     /*
     string jsonAllDilemma = File.ReadAllText("./Data/jsonfiles/dilemma.json");
     Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
-    
+
     string jsonAllArt = File.ReadAllText("./Data/jsonfiles/Ascii.json");
     allArt = JsonSerializer.Deserialize<Dictionary<string, Ascii>>(jsonAllArt);
     */
-    
+
     Space square = new Space("Town Square", "You are now in the middle of the city.\nGo explore!");
     Space community = new Space("Community Neighborhood", "You look around.\nTo the north you see a local association.\nTo the east you see a homeless shelter.\nTo the south you see a local festival.\nThe west leads back to the town square.");
     Space industrial = new Space("Industrial Area", "You look around.\nTo the north you see a huge farm.\nTo the west you see a big company.\nTo the east you see a construction site.\nThe south leads back to the town square.");
@@ -109,9 +109,9 @@ class World
 
   public void GameOverMessage() {
       Highscore.AddPlayer(player);
-      
+
       Console.WriteLine("The game is now over");
-      Console.WriteLine($"The electionday has come and the people has now voted, and your final score based upon your choices is {player.GetScore()}");
+      Console.WriteLine($"The electionday has come and the people has now voted, and your final score based upon your choices is {player.Score}");
       Console.WriteLine("This score has had an influence in the results of your election");
       Console.WriteLine("See how your election went here");
       Console.Write("\nPress any key to continue:");
@@ -122,7 +122,7 @@ class World
       Console.Write("\nPress any key to continue:");
       Console.ReadKey(intercept: true);
       Console.Clear();
-        if (player.GetScore().popularity >= 60) {
+        if (player.Score.popularity >= 60) {
             Console.WriteLine("The crowd erupts in applause");
             Console.Write("\nPress any key to continue:");
             Console.ReadKey(intercept: true);
@@ -131,7 +131,7 @@ class World
             Console.Write("\nPress any key to continue:");
             Console.ReadKey(intercept: true);
             Console.Clear();
-                if (player.GetScore().power < 45){
+                if (player.Score.power < 45){
                     Console.WriteLine("But as the weeks pass, you realise you influence is fragile");
                     Console.WriteLine("Your proposals are ignored");
                     Console.WriteLine("Your voice fades in the council chambers");
@@ -153,7 +153,7 @@ class World
                         Console.WriteLine(line);
                     }
                     }
-                else if (player.GetScore().power >= 45 && player.GetScore().power <=70){
+                else if (player.Score.power >= 45 && player.Score.power <=70){
                     Console.WriteLine("Your first months are a mix of victories and defeats");
                     Console.WriteLine("Some of your ideas pass through the council");
                     Console.Write("\nPress any key to continue:");
@@ -176,7 +176,7 @@ class World
                         Console.WriteLine(line);
                     }
                     }
-                else if (player.GetScore().power > 70){
+                else if (player.Score.power > 70){
                 Console.WriteLine("Your influence spreads through the city like wildfire");
                 Console.WriteLine("Council members fall silent when you enter the room");
                 Console.WriteLine("Every proposal you make passes without resistance");

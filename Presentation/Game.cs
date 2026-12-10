@@ -25,7 +25,7 @@ class Game
     Console.WriteLine("Start a new game or use a save?");
     Console.WriteLine("1: Start new game");
     Console.WriteLine("2: Use a save");
-    
+
     while(!gameCreation) {
         char input = Console.ReadKey(intercept: true).KeyChar;
         if (input == '1') {
@@ -33,15 +33,15 @@ class Game
 
             GamePresentation();
             player = new Player(NameCreation(name), score);
-            
+
         } else if (input == '2') {
             gameCreation = true;
             Console.Clear();
-            
+
             foreach(Save save in SaveManager.SaveList){
                 Console.WriteLine(save);
             }
-            
+
             while (!choosingSave) {
                 if (SaveManager.SaveList.Count == 0) {
                     Console.WriteLine("You have no saves.");
@@ -52,7 +52,7 @@ class Game
                     Console.Write("\nTo select a save. Write the save name: ");
                     string saveInput = Console.ReadLine();
                     bool saveFound = false;
-                    
+
                     foreach(Save save in SaveManager.SaveList) {
                         if (saveInput == save.saveName) {
                             player = save.player;
@@ -61,7 +61,7 @@ class Game
                             SaveManager.CurrentSave = save;
                             acceptedDilemmas = save.acceptedDilemmas;
                             saveFound = true;
-                        } 
+                        }
                     }
                     if (!saveFound) {
                         Console.WriteLine("That save name does not exist...");
@@ -75,14 +75,14 @@ class Game
 
     world = new World(player, acceptedDilemmas);
     context = new Context(world.GetEntry(), daysLeft);
-    
+
     Console.Clear();
-    
+
     if (choosingSave) {
         Console.WriteLine("A save was chosen");
     }
-    
-    Console.WriteLine($"Hello {player.GetName()}. These are your stats: {player.GetScore()}");
+
+    Console.WriteLine($"Hello {player.Name}. These are your stats: {player.Score}");
     Console.WriteLine($"You have {daysLeft} days until the election");
     Console.WriteLine("Write help to display a help message");
     Console.Write("\nPress a button to start your campaign >");
@@ -113,31 +113,31 @@ class Game
                 if (input == 'y') {
                     if (choosingSave) {
                         SaveManager.AddSave(player, context.GetDaysLeft(), acceptedDilemmas);
-                        
+
                         Console.WriteLine($"You have saved {SaveManager.CurrentSave}");
-                        
+
                         saved = true;
                     } else {
                         Console.WriteLine("Give your save a name:");
                         Console.Write(">");
-                        
+
                         string saveName = Console.ReadLine();
 
                         SaveManager.AddSave(saveName, player, context.GetDaysLeft(), acceptedDilemmas);
-                        
+
                         Console.WriteLine("You have saved");
                         context.MakeDone();
                         saved = true;
                     }
-                  
+
                 } else if (input == 'n') {
                     context.MakeDone();
                     saved = true;
                 } else {
                     continue;
                 }
-            } 
-            
+            }
+
             context.MakeDone(); //This ends the while loop. See Context.cs
           break;
         case "go":
@@ -162,32 +162,32 @@ class Game
         case "interact":
         try{
             Dilemma CurrentDilemma = context.GetCurrent().GetDilemma();
-            if (CurrentDilemma.GetIsAccepted()) {
+            if (CurrentDilemma.isAccepted) {
                 Console.WriteLine("This dilemma has already been accepted!");
                 break;
             }
             Console.Clear();
             Console.WriteLine("Press any key to continue:");
             Console.WriteLine();
-            foreach (String message in CurrentDilemma.GetDilemmaList() ) {
-                string formattedMessage = message.Replace("{playerName}", player.GetName());
+            foreach (String message in CurrentDilemma.dilemmaList ) {
+                string formattedMessage = message.Replace("{playerName}", player.Name);
                 Console.WriteLine(formattedMessage);
                 Console.ReadKey(intercept: true);
             }
-            
+
             Console.WriteLine("Will you accept this deal. Press (y/n) for yes or no:");
             bool dealDone = false;
             while (!dealDone) {
                 char input = Console.ReadKey(intercept: true).KeyChar;
-                
+
                 if (input == 'y') {
                     CurrentDilemma.AcceptDilemma();
-                    string newAccepted = CurrentDilemma.GetAccepted();
-                    Score newScore = CurrentDilemma.GetScore();
+                    string newAccepted = CurrentDilemma.accepted;
+                    Score newScore = CurrentDilemma.score;
                     player.CalculateScore(newScore);
-                    
+
                     acceptedDilemmas.Add(context.GetCurrent().GetName());
-                    
+
                     if (!context.NewDay(world, player, newAccepted, newScore)) {
                         SaveManager.RemoveSave(SaveManager.CurrentSave);
                     }
@@ -205,7 +205,7 @@ class Game
         }
             break;
         case "status" :
-            Console.WriteLine(player.GetScore());
+            Console.WriteLine(player.Score);
             break;
         case "map" :
             Console.Clear();
@@ -247,9 +247,9 @@ class Game
 
   private static void GamePresentation() {
       Console.Clear();
-      Console.WriteLine("Welcome to Longcastle!"); 
-      Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days."); 
-      Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you."); 
+      Console.WriteLine("Welcome to Longcastle!");
+      Console.WriteLine("You're a up-and-coming politician, trying to establish himself in the community before the election, which is set to take place in 5 days.");
+      Console.WriteLine("Your goal is to walk around the town, and accept different dilemmas which can impact how your voters see you.");
       Console.WriteLine("You can accept 1 dilemma each day, while accumulating a score which impacts your results.");
       Console.WriteLine("You need 60% popularity to get elected for office. Be careful that you do not reach 100% corruption.");
       Console.WriteLine();
@@ -273,4 +273,4 @@ class Game
       }
       return name;
   }
-} 
+}
