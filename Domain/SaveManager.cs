@@ -5,10 +5,7 @@ using Data;
 static class SaveManager {
     static public List<Save> SaveList { get; set; } = new();
     static public Save CurrentSave { get; set; } = new();
-    /*
-    static string FILE_NAME = "jsonfiles/save.json";
-    static JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
-    */
+
     static JsonManager SaveJsonManager = new JsonManager("./Data/jsonfiles/save.json");
 
     static public void CreateSaveList() {
