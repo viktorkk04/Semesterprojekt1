@@ -25,15 +25,7 @@ class World
     
     JsonManager asciiJsonManager = new JsonManager("./Data/jsonfiles/Ascii.json");
     allArt = asciiJsonManager.OpenFromFile(allArt);
-    
-    /*
-    string jsonAllDilemma = File.ReadAllText("./Data/jsonfiles/dilemma.json");
-    Dictionary<string, Dilemma> allDilemma = JsonSerializer.Deserialize<Dictionary<string, Dilemma>>(jsonAllDilemma);
-    
-    string jsonAllArt = File.ReadAllText("./Data/jsonfiles/Ascii.json");
-    allArt = JsonSerializer.Deserialize<Dictionary<string, Ascii>>(jsonAllArt);
-    */
-    
+
     Space square = new Space("Town Square", "You are now in the middle of the city.\nGo explore!");
     Space community = new Space("Community Neighborhood", "You look around.\nTo the north you see a local association.\nTo the east you see a homeless shelter.\nTo the south you see a local festival.\nThe west leads back to the town square.");
     Space industrial = new Space("Industrial Area", "You look around.\nTo the north you see a huge farm.\nTo the west you see a big company.\nTo the east you see a construction site.\nThe south leads back to the town square.");
