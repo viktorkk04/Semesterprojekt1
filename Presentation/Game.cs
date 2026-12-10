@@ -112,7 +112,7 @@ class Game
                 char input = Console.ReadKey(intercept: true).KeyChar;
                 if (input == 'y') {
                     if (choosingSave) {
-                        SaveManager.AddSave(player, context.GetDaysLeft(), acceptedDilemmas);
+                        SaveManager.AddSave(player, context.daysLeft, acceptedDilemmas);
 
                         Console.WriteLine($"You have saved {SaveManager.CurrentSave}");
 
@@ -123,7 +123,7 @@ class Game
 
                         string saveName = Console.ReadLine();
 
-                        SaveManager.AddSave(saveName, player, context.GetDaysLeft(), acceptedDilemmas);
+                        SaveManager.AddSave(saveName, player, context.daysLeft, acceptedDilemmas);
 
                         Console.WriteLine("You have saved");
                         context.MakeDone();
@@ -226,9 +226,6 @@ class Game
         default:
           Console.WriteLine("Woopsie, I don't understand '" + command + "'");
           break;
-        case "gameover" :            // Debug code - please remove
-            world.GameOverMessage();        // Debug code - please remove
-            break;                   // Debug code - please remove
       }
     }
     Console.WriteLine("");

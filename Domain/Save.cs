@@ -4,7 +4,7 @@ public class Save {
     public string saveName { get; set; }
     public Player player { get; set; } 
     public int daysLeft { get; set; }
-    public List<string> acceptedDilemmas {get ; set;}
+    public List<string> acceptedDilemmas { get ;set;}
     public DateTime date { get; set; }
 
     public Save() {}

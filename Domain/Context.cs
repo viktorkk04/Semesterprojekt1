@@ -6,14 +6,12 @@ using Presentation;
 class Context {
   Space current;
   bool done = false;
-  int daysLeft;
+  public int daysLeft { get; private set; }
 
   public Context (Space node, int days) {
     current = node;
     this.daysLeft = days;
   }
-
-  public int GetDaysLeft() { return this.daysLeft; }
 
   public Space GetCurrent() { return current; }
 
@@ -59,7 +57,7 @@ class Context {
       } else {
           Console.Clear();
           current = world.GetEntry();
-          current.NewDayMessage(this.GetDaysLeft());
+          current.NewDayMessage(this.daysLeft);
           Console.WriteLine(accepted);
           Console.WriteLine("This is your updated status based upon the nature of the deal:");
           Console.WriteLine($"Corruption = {player.Score.corruption} ({score.corruption}), Popularity = {player.Score.popularity} ({score.popularity}), Power = {player.Score.power} ({score.power})");
