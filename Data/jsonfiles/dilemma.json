@@ -1,6 +1,6 @@
 {
   "Local Billionaire": {
-    "dilemma": [
+    "dilemmaList": [
       "Billionaire: I thought my mind was playing a trick with me, Mr. {playerName}, what are you doing here. ",
       "{playerName}: Oh just making my way around the city making some connections before the election, you know, helping the people i serve. ",
       "Bilionaire: Well am i glad you said that. You see, I'm in a bit of a pickle. I've been planning to build a small get-away cabin in the woods like a vacation house, but close to home.  ",
@@ -11,7 +11,7 @@
     "score": { "corruption": 30, "popularity": -20, "power": 20 }
   },
   "Law Firm": {
-    "dilemma": [
+    "dilemmaList": [
       "Lawyer: Welcome Mr. {playerName} what brings you to my humble offices",
       "{playerName}: Oh i wouldn\u0027t say humble, your place is massive, with beautiful offices, do you rent them out, I\u0027ve been looking around. ",
       "Lawyer: Well we want to, you know to give something more to the city, but we run into a problem. You see prosecuting everyone for everything takes a lot of associates and space. ",
@@ -21,7 +21,7 @@
     "score": { "corruption": 30, "popularity": 20, "power": 5 }
   },
   "Bank": {
-    "dilemma": [
+    "dilemmaList": [
       "Bank manager: Well hello there {playerName}, I have a proposal for you. Theoretically, what would you say if I could give you access to a secret account with 500.000 DKK as a campaign contribution. ",
       "{playerName}: Well, no one would give the new town politician that amount of money, so I sound like you want something in return. ",
       "Bank Manager: You are a smart man, I like that. I know after this election the city is going to make some large investments that requires some loans. All I ask for you is to consider my bank as the bank to loan that money from, even though we might not have the best terms regarding the citizens of the city. "
@@ -30,7 +30,7 @@
     "score": { "corruption": 35, "popularity": -15, "power": 15 }
   },
   "Local Festival": {
-    "dilemma": [
+    "dilemmaList": [
       "Festival organizer: Oh Mr. {playerName}, am I glad to see you!. ",
       "{playerName}: Always a pleasure, I was just in the neighborhood and thought i would swing by to see how the progress is going with the festival. ",
       "Festival organizer: Well {playerName}, we are trying to get accessibility ramps throughout the festival, but it will put us over the budget. ",
@@ -41,7 +41,7 @@
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
   "Homeless Shelter": {
-    "dilemma": [
+    "dilemmaList": [
       "Staff: Oh, hello {playerName}. We didn\u0027t expect you to drop by the shelter today. What brings you here? ",
       "{playerName}: Just walking around the city and looking for people who needs some help.",
       "Staff: To be honest, we just received a big donation of warm winter clothes, but we lack hands to sort them out to the residents. Would you be willing to help us with that? "
@@ -50,7 +50,7 @@
     "score": { "corruption": 0, "popularity": 15, "power": 0 }
   },
   "Local Associations": {
-    "dilemma": [
+    "dilemmaList": [
       "Club Volunteer: Hey, we\u0027re short on volunteers for Saturday\u0027s youth tournament. Could you give us a hand?",
       "{playerName}: I\u0027ve got other things to do. What\u0027s in it for me? ",
       "Club Volunteer: Not much, honestly. The club runs on volunteers. The more people help out, the more activities we can offer the kids.",
@@ -62,7 +62,7 @@
     "score": { "corruption": 0, "popularity": 20, "power": 5 }
   },
   "Private Company": {
-    "dilemma": [
+    "dilemmaList": [
       "Company Manager: Hey, I need a favor. We\u0027re bidding on a municipal contract, and a good word from someone in the city would really help.",
       "{playerName}: You mean put in a recommendation?",
       "Company Manager: Nothing official. Just let people know we\u0027re the \u0022right choice.\u0022 If we get the contract, there could be something in it for you.",
@@ -74,7 +74,7 @@
     "score": { "corruption": 15, "popularity": -5, "power": 20 }
   },
   "Local Farm": {
-    "dilemma": [
+    "dilemmaList": [
       "Farm Owner: Hello! I need your help! Could you assist me with reducing the cost of producing my goods?",
       "{playerName}: How would I do that?",
       "Farm Owner: You could reduce some legislation on farming. Then I could use more pesticides in my produce!",
@@ -86,7 +86,7 @@
     "score": { "corruption": 15, "popularity": -10, "power": 5 }
   },
   "Construction Site": {
-    "dilemma": [
+    "dilemmaList": [
       "Construction Foreman: Glad you\u0027re here. We\u0027re expecting a safety inspection tomorrow, and there are a few issues that still need fixing.",
       "{playerName}: If they\u0027re not fixed, won\u0027t that be a problem?",
       "Construction Foreman: Maybe. But delays cost money. If the inspector doesn\u0027t look too closely, the project stays on schedule.",
@@ -100,7 +100,7 @@
     "score": { "corruption": 30, "popularity": -10, "power": 10 }
   },
   "Hospital": {
-    "dilemma": [
+    "dilemmaList": [
       "Staff: Hello {playerName}, what a surprise to see you here in the wards. Are you out checking up on the local healthcare? ",
       "{playerName}: Just walking around and enjoying the city, before the election.",
       "Staff: I know you are probably very busy, but do you have a couple minuts to help us. We are a bit short-handed in the children\u0027s section today. If you could read a short story for them it would help us alot? Will you do that for us? "
@@ -109,7 +109,7 @@
     "score": { "corruption": 0, "popularity": 20, "power": 10 }
   },
   "Nursing Home": {
-    "dilemma": [
+    "dilemmaList": [
       "{playerName}: Hello everyone, looks cozy in here ",
       "Staff: didn\u0027t expect you here {playerName}. What can we do for you ",
       "{playerName}: Just walking around the city and looking for people who needs some help",
@@ -119,7 +119,7 @@
     "score": { "corruption": 0, "popularity": 15, "power": 10 }
   },
   "School": {
-    "dilemma": [
+    "dilemmaList": [
       "Principal: Hello there {playerName}, Sorry to bother you but we have a school meeting at the hall today and maybe you could participate ",
       "{playerName}: And what were you thinking should do ",
       "Principal: If you just had some inspirational words to motivate the young people, that will be all we need from you. What do you say?"

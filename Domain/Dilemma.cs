@@ -1,9 +1,7 @@
-using System.Text.Json.Serialization;
 namespace Domain;
 
 class Dilemma
 {
-    [JsonPropertyName("dilemma")]
     public List<string> dilemmaList { get; set; } = new List<string>();
     public Score score { get; set; }
     public string accepted { get; private set; }
