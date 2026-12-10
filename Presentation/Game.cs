@@ -112,7 +112,7 @@ class Game
                 char input = Console.ReadKey(intercept: true).KeyChar;
                 if (input == 'y') {
                     if (choosingSave) {
-                        SaveManager.AddSave(player, context.daysleft, acceptedDilemmas);
+                        SaveManager.AddSave(player, context.daysLeft, acceptedDilemmas);
                         
                         Console.WriteLine($"You have saved {SaveManager.CurrentSave}");
                         
@@ -123,7 +123,7 @@ class Game
                         
                         string saveName = Console.ReadLine();
 
-                        SaveManager.AddSave(saveName, player, context.daysleft, acceptedDilemmas);
+                        SaveManager.AddSave(saveName, player, context.daysLeft, acceptedDilemmas);
                         
                         Console.WriteLine("You have saved");
                         context.MakeDone();
